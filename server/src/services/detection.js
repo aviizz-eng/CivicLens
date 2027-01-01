@@ -82,6 +82,11 @@ export async function detect(image) {
         const pos = i%2 ? top+v*th-height/2 : left+v*tw-width/2;
         return 336 + pos*672/Math.max(width,height);
       });
+      // Weak plate predictions spanning most of the frame and extending well
+      // beyond its edges can mask an entire background object. Keep strong
+      // detections and small edge plates, including those from overlapping tiles.
+      if (kind === 'plate' && score < 0.7 && box[2] - box[0] > 0.8 * 672 &&
+          (box[0] < -0.1 * 672 || box[2] > 1.1 * 672)) return;
       if (box[2]>box[0] && box[3]>box[1]) regions.push({kind,score,box});
     }
     faces(await predict('face',tile.clone(),640,640),add);

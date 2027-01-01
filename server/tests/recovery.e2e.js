@@ -22,7 +22,7 @@ try {
     await page.goto(origin + '/login');
     await page.fill('#auth-email', email);
     await page.fill('#auth-password', password);
-    const profile = valid && page.waitForResponse(r => r.url() === origin + '/api/auth/me' && r.request().method() === 'GET');
+    const profile = valid && page.waitForResponse(r => r.url() === (process.env.VITE_API_BASE_URL || origin + '/api') + '/auth/me' && r.request().method() === 'GET');
     await page.click('form button[type=submit]');
     if (!valid) return page.getByText('Email or password did not match', {exact:false}).waitFor();
     const result = await profile;

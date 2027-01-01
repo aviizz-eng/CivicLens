@@ -119,7 +119,7 @@ For the AI path, start Ollama with the configured model and omit `E2E_NO_OLLAMA=
 
 ### Password recovery on staging
 
-In `server/`, configure the same Supabase project used by your staging deployment. Run `TEST_LIVE_RECOVERY=https://your-staging-host.example node tests/recovery.e2e.js` with the actual staging origin. This creates and removes a temporary user. It substitutes an admin-generated recovery link for email delivery. Verify inbox delivery separately.
+In `server/`, configure the same Supabase project used by your staging deployment. Run `TEST_LIVE_RECOVERY=https://your-staging-host.example node tests/recovery.e2e.js` with the actual staging origin. For a separate API host, set `VITE_API_BASE_URL` to the staging API URL including `/api` and without a trailing slash. This creates and removes a temporary user. It substitutes an admin-generated recovery link for email delivery. Verify inbox delivery separately.
 
 ## Development milestones
 - **Phase 1 (Complete):** Project setup, Tailwind civic-tech UI, Public Landing Page, Demo Citizen Dashboard.
